@@ -37,15 +37,14 @@ Le module de modération de Swan consiste en une grosse partie du bot. Voici com
   - [ConvictedUsers](#convictedusers)
   - [Sanctions](#sanctions)
 
-
 ## Liste des sanctions
 
 ### Informations diverses
 
 #### Drapeau
 
-Un drapeau (*flag* en anglais) est une option qui peut être spécifiée **n'importe où** dans une commande. Il est précédé de deux tirets
-`--` s'il contient plusieurs lettres, sinon un seul tiret : `-`.
+Un drapeau (*flag* en anglais) est une option qui peut être spécifiée **n'importe où** dans une commande. Il est précédé de deux tirets `--` s'il contient plusieurs lettres, sinon un seul tiret : `-`.
+Pour les power-users, vous ne pouvez pas combiner les drapeaux comme vous le feriez dans votre CLI (par exemple le drapeau `f` et `r` dans `rm -rf`). Si vous utilisez la version courte de plusieurs drapeaux, vous devrez les séparer (`rm -r -f`).
 
 #### Utilisateur
 
@@ -57,20 +56,20 @@ Les durées des sanctions peuvent être écrites en français ou en anglais. Ell
 Plusieurs associations de nombres et d'unités peuvent être mises à la suite, mais il ne faut jamais d'espace. Exemple : `<nombre><unité><nombre><unité>`.
 L'unité est le type de durée (années, mois, semaines, jours, heures, minutes, secondes).
 Voici les unités possibles :
-- Années : `years`, `year`, `y`, `annees`, `années`, `annee`, `année`, `ans`, `an`, `a`
-- Mois : `months`, `month`, `mois`, `mo`
-- Semaines : `weeks`, `week`, `w`, `semaines`, `semaine`, `sem`
-- Jours : `days`, `day`, `d`, `jours`, `jour`, `j`
-- Heures : `hours`, `hour`, `heures`, `heure`, `hrs`, `hr`, `h`
-- Minutes : `minutes`, `minute`, `mins`, `min`, `m`
-- Secondes : `seconds`, `second`, `secondes`, `seconde`, `secs`, `sec`, `s`
 
-Voici un exemple de durée valide : `1mo3j10mins` pour 1 mois, 3 jours, et 10 minutes
+- Années : `years`, `year`, `y`, `annees`, `années`, `annee`, `année`, `ans`, `an`, `a`.
+- Mois : `months`, `month`, `mois`, `mo`.
+- Semaines : `weeks`, `week`, `w`, `semaines`, `semaine`, `sem`.
+- Jours : `days`, `day`, `d`, `jours`, `jour`, `j`.
+- Heures : `hours`, `hour`, `heures`, `heure`, `hrs`, `hr`, `h`.
+- Minutes : `minutes`, `minute`, `mins`, `min`, `m`.
+- Secondes : `seconds`, `second`, `secondes`, `seconde`, `secs`, `sec`, `s`.
+
+Voici un exemple de durée valide : `1mo3j10mins` pour 1 mois, 3 jours, et 10 minutes.
 
 #### Rôles
 
 Toutes les commandes de modération sont exécutables par les personnes ayant le rôle "Staff". Cependant, les modérateurs forum ont une restriction de durée : il ne peuvent pas sanctionner pour une durée de plus de 2 jours.
-
 
 ### Bannissement
 
@@ -84,8 +83,7 @@ et les bannissements permanents, nommés `hard ban` dans le code, qui consistent
 ##### Durée
 
 Pour mettre à jour la durée d'un bannissement, il faut simplement ré-exécuter la commande de bannissement en spécifiant l'utilisateur.
-S'il n'est pas banni, alors cela va créer le bannissement, sinon, s'il est déjà banni, cela va mettre à jour la durée en la **remplaçant**
-par la durée spécifiée. La raison entrée sera alors le motif pour avoir mis à jour la durée.
+S'il n'est pas banni, alors cela va créer le bannissement, sinon, s'il est déjà banni, cela va mettre à jour la durée en la **remplaçant** par la durée spécifiée. La raison entrée sera alors le motif pour avoir changé la durée.
 
 ##### Annulation
 
@@ -101,17 +99,17 @@ Modèle : `.unban <@mention | pseudo | ID> [raison]`
 
 #### Commande
 
-La commande pour bannir un utilisateur est le `.ban` ou encore `.sdb`. S'en suit l'utilisateur à bannir, puis la durée pour un
-bannissement temporaire (salon des bannis), ou `perma` ou `def` pour un bannissement permanant. Enfin, il faut entrer la raison du bannissement.
+La commande pour bannir un utilisateur est le `.ban` ou encore `.sdb`. S'en suit l'utilisateur à bannir, puis la durée pour un bannissement temporaire (salon des bannis), ou `perma` ou `def` pour un bannissement permanant. Enfin, il faut entrer la raison du bannissement.
 
-Cette commande accepte aussi un drapeau, le drapeau `--autoban` (ou encore `--auto-ban` et `-a`). Avec ce drapeau, si la personne n'a écrit
-aucun message dans son salon privé à la fin de la sanction, il sera banni définitivement, au lieu d'être simplement débanni.
+Cette commande accepte aussi des drapeaux :
 
-Voici donc le modèle d'une commande : `.ban <@mention | pseudo | ID> <durée> <raison> [--autoban]`
+- `--autoban` (ou encore `--auto-ban` ou `-a`). Avec ce drapeau, si la personne n'a écrit aucun message dans son salon privé à la fin de la sanction, il sera banni définitivement, au lieu d'être simplement débanni.
+- `--purge` (ou en cours : `-p`). Ce drapeau permet de supprimer les messages envoyés par le membre dans les septs derniers jours. Si ce drapeau n'est pas mis, aucun message du membre ne sera supprimé. **__Attention :__ ce drapeau fonctionne uniquement pour les bannissements définitifs (mises à jour de bannissement inclus).**
+
+Voici donc le modèle d'une commande : `.ban <@mention | pseudo | ID> <durée> <raison> [--autoban] [--purge]`
 Et voici des exemples d'utilisation :\
-`.ban @WeeskyBDW 3j --autoban t'es paumé !`\
+`.ban @WeeskyBDW 3j --autoban -p t'es paumé !`\
 `.ban 1h @Vengelis La vie est dure...`
-
 
 ### Mute
 
@@ -123,8 +121,7 @@ Un mute empêche un membre de pouvoir écrire des messages dans les salons d'aid
 
 ##### Durée
 
-Pour mettre à jour la durée d'un mute, il faut simplement ré-exécuter la commande de mute en spécifiant l'utilisateur. S'il n'est pas mute,
-alors cela va créer le mute, sinon, s'il est déjà mute, cela va mettre à jour la durée en la **remplaçant** par la durée spécifiée.
+Pour mettre à jour la durée d'un mute, il faut simplement ré-exécuter la commande de mute en spécifiant l'utilisateur. S'il n'est pas mute, alors cela va créer le mute, sinon, s'il est déjà mute, cela va mettre à jour la durée en la **remplaçant** par la durée spécifiée.
 La raison entrée sera alors le motif pour avoir mis à jour la durée.
 
 ##### Annulation
@@ -135,16 +132,15 @@ Modèle : `.unmute <@mention | pseudo | ID> [raison]`
 
 #### Précisions
 
-- Il est important de noter que les mutes ne fonctionnent que dans la catégorie de salon "Aide".
+- Il est important de noter que les membres ne seront mutes que dans la catégorie de salon "Aide".
 - Si un membre quitte le discord en étant mute, puis qu'il le rejoint est que le bot est hors-ligne, alors il n'aura plus son rôle "Mute" et pourra continuer à envoyer des messages, même si le bot revient en ligne.
 
 #### Commande
 
 La commande est le `.mute`. S'en suit l'utilisateur à rendre muet. Il faut ensuite spécifier la durée pour le mute, et enfin, la raison du mute.
 
-Voici donc le modèle d'une commande : `.mute <@mention | pseudo | ID> <durée> <raison>`
+Voici donc le modèle d'une commande : `.mute <@mention | pseudo | ID> <durée> <raison>`\
 Et voici des exemples d'utilisation : `.mute @Xamez chuuuut`
-
 
 ### Kick
 
@@ -156,9 +152,8 @@ Un kick permet d'expulser un membre du discord. Il peut ensuite la rejoindre via
 
 La commande est le `.kick`. S'en suit l'utilisateur à expulser. Il faut ensuite préciser la raison de l'expulsion.
 
-Voici donc le modèle d'une commande : `.kick <@mention | pseudo | ID> <raison>`
-Et voici des exemples d'utilisation : `.mute @GonPVP Tu es un espion.....`
-
+Voici donc le modèle d'une commande : `.kick <@mention | pseudo | ID> <raison>`\
+Et voici des exemples d'utilisation : `.mute @random Cheh :kappa:`
 
 ### Warn
 
@@ -169,7 +164,7 @@ Un warn permet de donner un avertissement à un membre. Au bout de deux avertiss
 #### Mise à jour (Annulation)
 
 Vous pouvez annuler l'avertissement d'un membre en utilisant la commande `.removewarn` (ou `.remove-warn`, `.remove_warn`, `.unwarn` et `.dewarn`).
-Il faut ensuite ajouter l'utilisateur auquel il faut retirer un avertissement, ce sera toujours le dernier avertissement du membre qui sera annulé.
+Il faut ensuite ajouter l'utilisateur auquel il faut retirer un avertissement, **ce sera toujours le dernier avertissement du membre qui sera annulé**.
 Enfin, vous pouvez, optionnellement, ajouter une raison pour annuler cet avertissement.
 
 Modèle : `.removewarn <@mention | pseudo | ID> [raison]`
@@ -183,27 +178,28 @@ Modèle : `.removewarn <@mention | pseudo | ID> [raison]`
 
 La commande est le `.warn`. S'en suit l'utilisateur à avertir, et la raison de l'avertissement.
 
-Voici donc le modèle d'une commande : `.warn <@mention | pseudo | ID> <raison>`
+Voici donc le modèle d'une commande : `.warn <@mention | pseudo | ID> <raison>`\
 Et voici des exemples d'utilisation : `.warn @Rémi Il faut penser à respecter le modèle d'aide !`
-
 
 ## Fonctionnement et organisation du code
 
 Chaque sanction est une action qui hérite de la classe `ModerationAction`. Il faut donner un paramètre un objet `ModerationData`, qui contient les informations relatives à la sanction.
-Il faut ensuite appeler la méthode `commit()` de l'action, pour lancer l'action.
+Il faut ensuite appeler la méthode `commit()` de l'action, pour la lancer.
 Si une erreur se produit lors du code, elle sera ajoutée à la classe `ModerationError` attachée à l'action.
 Diverses fonctions utilitaires relatives à la modération se trouvent dans l'objet `ModerationHelper`.
-Chaque action a, avec elle, une propriété instance de la classe `ActionUpdateInformations` , qui contient des informations, notamment pour savoir si cette action est une mise à jour.
+Chaque action a, avec elle, une propriété instance de la classe `ActionUpdateInformations`, qui contient des informations, notamment pour savoir si cette action est une mise à jour.
 
 ## Organisation des bases de données
 
 Les sanctions sont réparties en 2 bases de données :
+
 - `ConvictedUsers` : contient la liste des membres ayant ou ayant eu des sanctions.
 - `Sanctions` : contient la liste de toutes les sanctions terminées ou non, et des informations les concernant.
 
 ### ConvictedUsers
 
 Voici à quoi ressemble un schema de la base de données ConvictedUsers :
+
 ```json
 {
   "memberId": {
@@ -234,6 +230,7 @@ Voici à quoi ressemble un schema de la base de données ConvictedUsers :
 ### Sanctions
 
 Voici à quoi ressemble un schema de la base de données Sanctions :
+
 ```json
 {
   "memberId": {
@@ -281,8 +278,11 @@ Voici à quoi ressemble un schema de la base de données Sanctions :
     "default": "nanoid(8)"
   },
   "informations": {
-    "hasSentMessage": {
-      "type": "Boolean"
+    "shouldAutobanIfNoMessages": {
+      "type": "String"
+    },
+    "banChannelId": {
+      "type": "String"
     }
   },
   "updates": [{
@@ -324,8 +324,9 @@ Voici à quoi ressemble un schema de la base de données Sanctions :
 - `revoked` indique si la sanction est terminée (révoquée) ou non.
 - `sanctionId` est l'identifiant unique de la sanction (8 caractères).
 - `informations` est un objet comprenant diverses informations concernant la sanction :
-  - `hasSentMessage` est un boolean qui ne sera définit que si la sanction est un ban. Il indique si l'utilisateur a envoyé des messages en étant banni (pour le drapeau `--autoban`).
-- `updates` est un array contenant les modifications (mises à jour) de la sanction. Il y a un objet par modification, qui contient les propriétés suivantes :
+  - `shouldAutobanIfNoMessages` est un boolean qui sera définit que si la sanction est un ban. Il indique si le membre doit être bannit quand, à la fin de la sanction il doit être banni ou débanni s'il n'a toujours pas envoyé de message dans son salon privé (`informations.banChannelId`).
+  - `banChannelId` est un l'id du salon privé du membre s'il est banni. S'il n'est pas banni, ce champs ne sera pas définit.
+- `updates` est un tableau contenant les modifications (mises à jour) de la sanction. Il y a un objet par modification, qui contient les propriétés suivantes :
   - `date` est le timestamp de création de la modification.
   - `moderator` est l'ID Discord du modérateur qui a fait la modification.
   - `type` est le type de modification, qui peut être un des suivants :
@@ -333,4 +334,4 @@ Voici à quoi ressemble un schema de la base de données Sanctions :
     - `duration` si la modification concerne la durée.
   - `valueBefore` est la valeur avant la modification. Pour le moment, ça ne peut être que la durée, donc ce sera un nombre.
   - `valueBefore` est la valeur après la modification. Pour le moment, ça ne peut être que la durée, donc ce sera un nombre.
-  - `reason` est la raison pour laquelle la modification a été faite.
+  - `reason` est le motif de la modification.
